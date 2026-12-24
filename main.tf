@@ -1,7 +1,7 @@
 
 # Create Security Group
 resource "aws_security_group" "web_sg" {
-  name        = "Terraform-Website-SG"
+  name        = "Terraform-SG"
   description = "Allow SSH and HTTP"
 
   # Allow SSH from anywhere (Classroom Demo)
