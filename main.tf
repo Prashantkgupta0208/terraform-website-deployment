@@ -4,13 +4,15 @@ resource "aws_security_group" "web_sg" {
   name        = "Terraform-Website-SG"
   description = "Allow SSH and HTTP"
 
+  # Allow SSH from anywhere (Classroom Demo)
   ingress {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = [var.my_ip]
+    cidr_blocks = ["0.0.0.0/0"]
   }
 
+  # Allow HTTP from anywhere
   ingress {
     from_port   = 80
     to_port     = 80
@@ -18,6 +20,7 @@ resource "aws_security_group" "web_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
+  # Allow all outbound traffic
   egress {
     from_port   = 0
     to_port     = 0
@@ -37,6 +40,7 @@ resource "aws_instance" "web_server" {
     aws_security_group.web_sg.id
   ]
 
+  # Install Nginx and deploy website from GitHub
   user_data = <<-EOF
     #!/bin/bash
     apt-get update -y
